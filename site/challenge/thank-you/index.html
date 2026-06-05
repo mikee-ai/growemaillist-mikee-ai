@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>You're In! — The AI Email List Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--blue:#325edc;--orange:#ff6633;--orange-dark:#ff5c23;--green:#27ae65;--gold:#ffca4a;--ink:#1c1c1c;--muted:#666;--cream:#fff9f4;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Lexend',system-ui,sans-serif;color:var(--ink);background:var(--blue);min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+  .serif{font-family:'Playfair Display',Georgia,serif}
+  .stars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .stars svg{position:absolute;fill:#fff;opacity:.10}
+  .stars .a{width:280px;top:-40px;right:-30px}.stars .b{width:160px;bottom:30px;left:-30px;opacity:.08}
+  main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
+  .card{background:#fff;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.28);max-width:600px;width:100%;padding:46px 42px;text-align:center}
+  .check{width:84px;height:84px;border-radius:50%;background:var(--green);color:#fff;font-size:2.8rem;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;box-shadow:0 12px 26px rgba(39,174,101,.4)}
+  h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.05;margin-bottom:12px}
+  .sub{color:#333;font-size:1.08rem;margin-bottom:26px}
+  .order{background:var(--cream);border:2px dashed var(--orange);border-radius:14px;padding:16px 18px;margin-bottom:28px;text-align:left}
+  .order .row{display:flex;justify-content:space-between;gap:14px;font-size:.95rem;padding:3px 0}
+  .order .row span:first-child{color:var(--muted)}
+  .order .row span:last-child{font-weight:700;text-align:right}
+  .order .oid{font-size:.78rem;color:#999;word-break:break-all}
+  .steps{text-align:left;margin:0 0 28px}
+  .steps h2{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:14px;text-align:center}
+  .step{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+  .step p{font-size:.96rem;color:#333}
+  .when{font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);font-size:.95rem;margin-bottom:22px}
+  .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:1rem;padding:16px 36px;border-radius:999px;text-decoration:none;box-shadow:0 10px 24px rgba(255,102,51,.35);transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-2px);background:var(--orange-dark)}
+  .home{display:block;margin-top:18px;color:var(--muted);font-size:.85rem;text-decoration:underline}
+  footer{position:relative;z-index:1;text-align:center;color:rgba(255,255,255,.8);font-size:.78rem;padding:22px}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="stars">
+  <svg class="a" viewBox="0 0 100 100"><polygon points="50,2 61,38 98,38 68,60 79,96 50,74 21,96 32,60 2,38 39,38"/></svg>
+  <svg class="b" viewBox="0 0 100 100"><polygon points="50,2 61,38 98,38 68,60 79,96 50,74 21,96 32,60 2,38 39,38"/></svg>
+</div>
+
+<main>
+  <div class="card">
+    <div class="check">✓</div>
+    <h1 class="serif">You're in<span id="name"></span>! 🎉</h1>
+    <p class="sub">Your spot in The AI Email List Challenge is confirmed. We can't wait to see you live.</p>
+
+    <div class="order">
+      <div class="row"><span>Ticket</span><span id="tier">Challenge</span></div>
+      <div class="row"><span>Amount paid</span><span id="amount">—</span></div>
+      <div class="row"><span>Order ID</span><span class="oid" id="order">—</span></div>
+    </div>
+
+    <p class="when" id="dates">Loading dates…</p>
+
+    <div class="steps">
+      <h2>What happens next</h2>
+      <div class="step"><div class="n">1</div><p><strong>Check your email.</strong> Your Zoom link and full details are on the way to the email on your PayPal account. (Don't see it within a few minutes? Check spam/promotions.)</p></div>
+      <div class="step"><div class="n">2</div><p><strong>Save your seat to your calendar</strong> so you don't miss day one — tap the button below.</p></div>
+      <div class="step"><div class="n">3</div><p><strong>Show up ready.</strong> Bring a notebook and the offer or audience you want to grow a list around. We start day one with your lead magnet.</p></div>
+    </div>
+
+    <a href="#" id="cal" class="btn" target="_blank" rel="noopener">Add to Google Calendar</a>
+    <a href="/challenge/" class="home">← Back to the challenge page</a>
+  </div>
+</main>
+
+<footer>© <span id="year">2026</span> mikee.ai · <a href="/challenge/privacy">Privacy</a> · <a href="/challenge/terms">Terms</a></footer>
+
+<script>
+(function(){
+  // ---- read order params ----
+  var q=new URLSearchParams(location.search);
+  var tier=q.get('tier'), amount=q.get('amount'), order=q.get('order'), nm=q.get('name');
+  if(nm) document.getElementById('name').textContent=', '+nm;
+  if(tier) document.getElementById('tier').textContent=tier;
+  if(amount) document.getElementById('amount').textContent='$'+amount;
+  if(order) document.getElementById('order').textContent=order;
+
+  // ---- dynamic challenge week (EST) — same logic as the sales page ----
+  function estNow(){ return new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})); }
+  function challengeWeek(d){
+    var dow=d.getDay(), monOffset=(dow===0)?-6:-(dow-1);
+    var monday=new Date(d); monday.setDate(d.getDate()+monOffset+7); // always next week's Monday (matches the join page)
+    var friday=new Date(monday); friday.setDate(monday.getDate()+4);
+    return {monday:monday,friday:friday};
+  }
+  function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+  var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function part(d){return DAY[d.getDay()]+", "+MON[d.getMonth()]+" "+ord(d.getDate());}
+  var w=challengeWeek(estNow());
+  document.getElementById('dates').textContent=part(w.monday)+" – "+part(w.friday)+", "+w.friday.getFullYear()+" · 12:00pm EST daily · Zoom";
+  document.getElementById('year').textContent=estNow().getFullYear();
+
+  // ---- Add to Google Calendar (5 daily sessions, DST-safe via ctz) ----
+  function ymd(d){var m=('0'+(d.getMonth()+1)).slice(-2),day=('0'+d.getDate()).slice(-2);return ''+d.getFullYear()+m+day;}
+  var start=ymd(w.monday)+'T120000', end=ymd(w.monday)+'T140000';
+  var cal='https://calendar.google.com/calendar/render?action=TEMPLATE'
+    +'&text='+encodeURIComponent('The AI Email List Challenge (Live)')
+    +'&dates='+start+'/'+end
+    +'&ctz=America/New_York'
+    +'&recur='+encodeURIComponent('RRULE:FREQ=DAILY;COUNT=5')
+    +'&details='+encodeURIComponent('5 days of live AI email list training with Mikee Shattuck. Your Zoom link is in your confirmation email.')
+    +'&location='+encodeURIComponent('Zoom');
+  document.getElementById('cal').href=cal;
+})();
+</script>
+</body>
+</html>

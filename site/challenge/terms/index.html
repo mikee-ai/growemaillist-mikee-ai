@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Terms & Conditions - Mikee's AI Systems</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body: ['Geist', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#007BFF',
+                            dark: '#121212',
+                            darker: '#0a0a0a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Geist', sans-serif; background-color: #0a0a0a; color: #FFFFFF; }
+        .bulletproof-box { background-color: #121212; border-radius: 20px; border: 1px solid #333333; }
+        .prose h2 { color: #FFFFFF; margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.25rem; font-weight: bold; }
+        .prose p { margin-top: 0; margin-bottom: 1rem; }
+    </style>
+</head>
+<body class="bg-brand-darker text-white antialiased min-min-h-[100dvh] flex flex-col items-center">
+    <main class="w-full max-w-4xl px-4 py-12 md:py-24 mx-auto flex-grow flex flex-col justify-center">
+        <div class="bulletproof-box p-8 md:p-12 text-left shadow-2xl">
+            <h1 class="text-3xl md:text-5xl font-black font-heading mb-8 text-white uppercase tracking-tight">Terms & Conditions</h1>
+            <div class="prose prose-invert prose-lg max-w-none text-gray-300">
+                <h2>Program Name</h2>
+                <p>Mikee AI SMS Information Program</p>
+
+                <h2>Program Description</h2>
+                <p>Users receive messages related to information they requested through Mikee AI advertisements or forms.</p>
+
+                <h2>Message Frequency</h2>
+                <p>Message frequency varies.</p>
+
+                <h2>Rates</h2>
+                <p>Message and data rates may apply.</p>
+
+                <h2>Opt-Out</h2>
+                <p>Reply STOP to cancel.</p>
+
+                <h2>Help</h2>
+                <p>Reply HELP for help.</p>
+
+                <h2>Contact</h2>
+                <p><a href="mailto:support@mikee.ai">support@mikee.ai</a></p>
+            </div>
+        </div>
+        <div class="mt-8 text-center">
+            <a href="/challenge/" class="text-brand-500 hover:text-white transition-colors font-medium">← Back to the challenge page</a>
+        </div>
+    </main>
+</body>
+</html>
